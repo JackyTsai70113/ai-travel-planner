@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Bundle, BundlePretripChecklistItem, DEFAULT_CHECKLIST } from '../contracts/trip'
 import { useTripStorage } from '../hooks/useTripStorage'
+import { SourceChecklistHeader, SourceNoteEditor } from '../components/source-inspired/TravelComponents'
 
 interface Note {
   id: string
@@ -116,7 +117,7 @@ export function PackingPage({ bundle }: { bundle: Bundle }) {
     <section className="packing-workspace" aria-label="出發前清單與備忘">
       <header className="page-intro">
         <div><p className="eyebrow">PRE-TRIP CHECK</p><h1>出發前確認清單</h1><p>{usesBundleChecklist ? '依 Canonical Trip 內的試算表清單逐項確認，勾選結果只保存在此瀏覽器。' : 'Canonical Trip 尚無專屬清單，目前顯示通用備品。勾選結果只保存在此瀏覽器。'}</p></div>
-        <div className="checklist-progress" aria-label={`清單完成 ${percentage}%`}><strong>{percentage}%</strong><span>{completedCount} / {items.length} 完成</span></div>
+        <SourceChecklistHeader percentage={percentage} completed={completedCount} total={items.length} fallback={!usesBundleChecklist} />
       </header>
 
       <div className="progress-track" aria-hidden="true"><span style={{ width: `${percentage}%` }} /></div>
@@ -156,11 +157,7 @@ export function PackingPage({ bundle }: { bundle: Bundle }) {
 
       <section className="notes-workspace">
         <div className="section-heading"><div><p className="eyebrow">LOCAL NOTES</p><h2>旅途中備忘</h2></div><span>僅此裝置</span></div>
-        <div className="note-editor">
-          <input aria-label="備忘標題" value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} placeholder="標題，例如：住宿晚到通知" />
-          <textarea aria-label="備忘內容" value={draft.content} onChange={(event) => setDraft({ ...draft, content: event.target.value })} placeholder="寫下現場才需要知道的資訊" />
-          <div className="action-row"><button type="button" onClick={saveNote}>{draft.id ? '更新備忘' : '新增備忘'}</button>{draft.id ? <button type="button" className="secondary-button" onClick={() => setDraft({ id: '', title: '', content: '', updatedAt: '' })}>取消</button> : null}</div>
-        </div>
+        <SourceNoteEditor title={draft.title} content={draft.content} editing={Boolean(draft.id)} onTitleChange={(title) => setDraft({ ...draft, title })} onContentChange={(content) => setDraft({ ...draft, content })} onSave={saveNote} onCancel={() => setDraft({ id: '', title: '', content: '', updatedAt: '' })} />
         <div className="note-list">
           {notes.value.map((note) => <article className="note-card" key={note.id}><div><h3>{note.title}</h3><small>{note.updatedAt.slice(0, 16).replace('T', ' ')}</small></div><p>{note.content}</p><div className="action-row"><button type="button" className="secondary-button" onClick={() => setDraft(note)}>編輯</button><button type="button" className="danger-button" onClick={() => notes.setValue(notes.value.filter((item) => item.id !== note.id))}>刪除</button></div></article>)}
           {notes.value.length === 0 ? <p className="honest-inline">尚無本機備忘。</p> : null}

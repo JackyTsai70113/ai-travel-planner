@@ -165,6 +165,52 @@ a {
   box-shadow: 0 8px 24px rgba(3, 23, 45, 0.09);
 }
 
+/* Adapted from ai_kyushu's compact handbook cards, category navigation and trip snapshot language. */
+.source-insight-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 20px;
+}
+.source-insight {
+  display: grid;
+  gap: 3px;
+  padding: 14px 16px;
+  border: 1px solid #d8e3ec;
+  border-radius: 16px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 22px rgba(3, 23, 45, .06);
+}
+.source-insight span, .source-insight small { color: var(--text-sub); font-size: .78rem; }
+.source-insight strong { color: var(--text); font-size: 1.25rem; }
+.source-insight-accent { border-color: #a9d8d1; background: #f0fbf8; }
+.source-insight-warning { border-color: #f1d18f; background: #fffaf0; }
+.source-category-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 3px 1px 12px; }
+.source-category-tabs button { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; background: var(--panel); color: var(--text-sub); cursor: pointer; }
+.source-category-tabs button.is-active { border-color: var(--brand); background: var(--brand); color: white; box-shadow: 0 4px 12px rgba(14,94,168,.18); }
+.source-phrase-card { display: grid; gap: 8px; padding: 17px; border: 1px solid #d8e3ec; border-radius: 16px; background: linear-gradient(145deg, #fff, #f8fbff); box-shadow: 0 7px 20px rgba(3,23,45,.05); }
+.source-phrase-heading { display: flex; align-items: center; gap: 10px; }
+.source-phrase-heading h3 { margin: 0; }
+.source-phrase-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: #e8f1ff; color: #155eaa; font-weight: 800; }
+.source-phrase-japanese { margin: 2px 0 0; font-size: 1.25rem; font-weight: 800; letter-spacing: .02em; }
+.source-phrase-reading, .source-phrase-note { margin: 0; color: var(--text-sub); }
+.source-phrase-note { font-size: .84rem; padding: 8px 10px; border-left: 3px solid #8ac7bc; background: #f2faf8; }
+.source-action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 3px; }
+.source-action-row button { cursor: pointer; }
+.source-checklist-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin: 12px 0; }
+.source-checklist-header h2, .source-checklist-header p { margin: 3px 0; }
+.source-eyebrow { color: var(--brand); font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
+.source-progress-ring { display: grid; place-items: center; flex: 0 0 76px; width: 76px; height: 76px; border-radius: 50%; background: conic-gradient(var(--brand) var(--progress), #dce8f1 0); position: relative; }
+.source-progress-ring::before { content: ''; position: absolute; inset: 7px; border-radius: 50%; background: var(--panel); }
+.source-progress-ring strong, .source-progress-ring span { position: relative; z-index: 1; }
+.source-progress-ring strong { margin-top: 9px; font-size: 1.05rem; }
+.source-progress-ring span { margin-top: -13px; font-size: .68rem; color: var(--text-sub); }
+.source-note-editor { display: grid; gap: 9px; padding: 16px; border: 1px solid #b9dacf; border-radius: 16px; background: #f3fbf8; }
+.source-note-editor h3 { margin: 3px 0 0; }
+.source-note-editor input, .source-note-editor textarea { width: 100%; border: 1px solid #cbd9df; border-radius: 10px; padding: 10px; background: white; font: inherit; }
+.source-note-editor textarea { min-height: 92px; resize: vertical; }
+@media (max-width: 640px) { .source-insight-strip { grid-template-columns: 1fr; } .source-checklist-header { align-items: flex-start; } }
+
 .hub-card-wrapper {
   display: grid;
   gap: 10px;

@@ -6,6 +6,7 @@ import {
 } from '../contracts/trip'
 import type { TripCatalogEntry } from '../contracts/trip-registry'
 import { buildRoutePath } from '../app/route-registry'
+import { TripInsightStrip } from '../components/source-inspired/TravelComponents'
 
 interface OverviewPageProps {
   bundle: Bundle | null
@@ -139,6 +140,11 @@ export function OverviewPage({ bundle, trip }: OverviewPageProps) {
           <small>資料快照 {bundle.meta.generated_at}</small>
         </aside>
       </article>
+      <TripInsightStrip items={[
+        { label: '行程長度', value: `${bundle.days.length} 日`, detail: dateText },
+        { label: '主要停靠', value: `${bundle.days.reduce((total, day) => total + day.items.length, 0)} 個`, detail: `${bundle.transport_legs?.length || 0} 段交通`, tone: 'accent' },
+        { label: '待處理提醒', value: `${criticalCount} 則`, detail: criticalCount ? '出發前請優先確認' : '目前沒有警示', tone: criticalCount ? 'warning' : 'default' },
+      ]} />
 
       <section className="overview-section">
         <div className="section-heading">
