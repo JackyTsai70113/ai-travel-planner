@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import SiteRouter from './app/site-router'
 import './styles.css'
+import './themes/ai-kyushu-public.css'
 import './responsive.css'
 
 async function removeStaleOfflineCache() {

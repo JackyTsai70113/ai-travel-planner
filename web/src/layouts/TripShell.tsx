@@ -4,6 +4,7 @@ import { SectionDefinition } from '../app/route-registry'
 import { DesktopSidebar } from './DesktopSidebar'
 import { MobileHeader } from './MobileHeader'
 import { LegalLinks } from '../components/LegalLinks'
+import { DEFAULT_PUBLIC_THEME_ID } from '../themes'
 
 export type TripStatusType =
   | 'normal'
@@ -112,7 +113,7 @@ export default function TripShell({
   const visibleState = useMemo(() => shellStatus !== 'normal', [shellStatus])
   const activeLabel = sections.find((section) => section.id === activeSection)?.label || '旅行總覽'
   return (
-    <div className={`app-shell ${visibleState ? 'with-alert' : ''}`}>
+    <div className={`app-shell theme-${DEFAULT_PUBLIC_THEME_ID} ${visibleState ? 'with-alert' : ''}`} data-theme={DEFAULT_PUBLIC_THEME_ID}>
       <a className="skip-link" href="#trip-main">跳到主要內容</a>
       <MobileHeader
         sectionLabel={activeLabel}
