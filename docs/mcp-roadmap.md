@@ -1,10 +1,12 @@
-# AI Travel Planner MCP 長期目標
+# AI Travel Planner MCP 整合路線與驗收紀錄
+
+本文件記錄 MCP transport、backend、部署與歷史驗收，不再定義面向使用者的產品入口。正式產品目標與旅遊 agent 行為以 [`ChatGPT 旅遊規劃 App 產品規格`](product/chatgpt-travel-agent.md) 為準：使用者從一般 ChatGPT Chat 使用 App／plugin；不得要求使用者自行管理獨立 MCP server。若目前 ChatGPT App 平台需要 MCP，MCP 僅為 App 內部連線實作。
 
 ## 方向
 
-持續開發、測試、審查與合併本 repository，直到 AI Travel Planner MCP 能在一般 ChatGPT Chat 中穩定完成有根據的旅行規劃；之後仍持續依實際使用回饋改善，不把一次部署或單項測試當作終點。
+持續維護 MCP 作為 ChatGPT App 的一種可能整合層，確保現有 backend 功能、資料安全與部署可驗收；之後仍依實際使用回饋改善，不把一次部署或單項測試當作終點。
 
-這是本 repo 的長期產品目標。每輪工作從最新 `origin/main`、尚未完成的 GitHub Issues 與正式環境證據出發，完成相關實作、測試、review、一般 merge、部署與可執行的驗收，並把新發現記回 repo 或對應 Issue。
+此處驗收範圍是整合層。每輪工作從最新 `origin/main`、尚未完成的 GitHub Issues 與正式環境證據出發，完成相關實作、測試、review、一般 merge、部署與可執行的驗收，並把新發現記回 repo 或對應 Issue。
 
 ## 「MCP 正常可用」的驗收範圍
 
