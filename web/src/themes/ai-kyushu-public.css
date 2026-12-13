@@ -1,0 +1,141 @@
+/*
+ * Shared public trip presentation theme.
+ * Canonical Trip stays the only source of itinerary data; this file only paints it.
+ * Responsive layout rules remain in responsive.css.
+ */
+.app-shell[data-theme='ai-kyushu-public'] {
+  --bg: #f8fafc;
+  --panel: #fff;
+  --panel-strong: #eef2ff;
+  --text: #0f172a;
+  --text-sub: #475569;
+  --line: #e2e8f0;
+  --brand: #4f46e5;
+  --brand-soft: #6366f1;
+  --focus: #4f46e5;
+  --kyushu-navy: #0f172a;
+  --kyushu-indigo: #4f46e5;
+  --kyushu-indigo-soft: #eef2ff;
+  --kyushu-orange: #f97316;
+  --kyushu-border: #e2e8f0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-shell[data-theme='ai-kyushu-public'] .app-main { background: var(--bg); }
+.app-shell[data-theme='ai-kyushu-public'] .trip-sidebar,
+.app-shell[data-theme='ai-kyushu-public'] .mobile-topbar { background: var(--kyushu-navy); }
+.app-shell[data-theme='ai-kyushu-public'] .trip-sidebar { border-color: #1e293b; }
+.app-shell[data-theme='ai-kyushu-public'] .trip-nav-item.is-active { background: var(--kyushu-indigo); }
+.app-shell[data-theme='ai-kyushu-public'] .trip-nav-item:hover:not(.is-active) { background: #1e293b; }
+.app-shell[data-theme='ai-kyushu-public'] .trip-brand-kicker,
+.app-shell[data-theme='ai-kyushu-public'] .trip-brand-kicker span { color: #a5b4fc; }
+.app-shell[data-theme='ai-kyushu-public'] .desktop-topbar-section { color: var(--kyushu-indigo); }
+.app-shell[data-theme='ai-kyushu-public'] .desktop-topbar-section::after { background: var(--kyushu-indigo); }
+
+.app-shell[data-theme='ai-kyushu-public'] .card,
+.app-shell[data-theme='ai-kyushu-public'] .card-shell,
+.app-shell[data-theme='ai-kyushu-public'] .overview-section,
+.app-shell[data-theme='ai-kyushu-public'] .map-day-panel,
+.app-shell[data-theme='ai-kyushu-public'] .lodging-card,
+.app-shell[data-theme='ai-kyushu-public'] .reservation-card,
+.app-shell[data-theme='ai-kyushu-public'] .checklist-group,
+.app-shell[data-theme='ai-kyushu-public'] .notes-workspace,
+.app-shell[data-theme='ai-kyushu-public'] .itinerary-alternatives,
+.app-shell[data-theme='ai-kyushu-public'] .search-results {
+  border-color: var(--kyushu-border);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 5px 18px rgb(15 23 42 / 5%);
+}
+
+.app-shell[data-theme='ai-kyushu-public'] .trip-overview-hero,
+.app-shell[data-theme='ai-kyushu-public'] .day-hero {
+  color: #f8fafc;
+  border: 1px solid #1e293b;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #0f172a 0%, #172554 58%, #312e81 115%);
+  box-shadow: 0 14px 32px rgb(15 23 42 / 13%);
+}
+.app-shell[data-theme='ai-kyushu-public'] .trip-overview-hero h1,
+.app-shell[data-theme='ai-kyushu-public'] .day-hero h2 { color: #fff; }
+.app-shell[data-theme='ai-kyushu-public'] .trip-overview-hero p,
+.app-shell[data-theme='ai-kyushu-public'] .day-hero p { color: #cbd5e1; }
+.app-shell[data-theme='ai-kyushu-public'] .day-kicker,
+.app-shell[data-theme='ai-kyushu-public'] .trip-hero-eyebrow { color: #c7d2fe; }
+.app-shell[data-theme='ai-kyushu-public'] .day-kicker span + span { color: #e2e8f0; }
+.app-shell[data-theme='ai-kyushu-public'] .day-condition-grid > div,
+.app-shell[data-theme='ai-kyushu-public'] .day-answer-grid > div {
+  border-color: rgb(255 255 255 / 16%);
+  background: rgb(15 23 42 / 42%);
+  box-shadow: none;
+}
+.app-shell[data-theme='ai-kyushu-public'] .day-condition-grid span,
+.app-shell[data-theme='ai-kyushu-public'] .day-answer-grid span { color: #c7d2fe; }
+.app-shell[data-theme='ai-kyushu-public'] .day-condition-grid strong,
+.app-shell[data-theme='ai-kyushu-public'] .day-condition-grid small,
+.app-shell[data-theme='ai-kyushu-public'] .day-answer-grid strong,
+.app-shell[data-theme='ai-kyushu-public'] .day-answer-grid small { color: #f8fafc; }
+
+.app-shell[data-theme='ai-kyushu-public'] .day-tab.active,
+.app-shell[data-theme='ai-kyushu-public'] .overview-day-number,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-track > span { background-color: var(--kyushu-indigo); }
+.app-shell[data-theme='ai-kyushu-public'] .day-tab.active,
+.app-shell[data-theme='ai-kyushu-public'] .day-tab.active strong,
+.app-shell[data-theme='ai-kyushu-public'] .day-tab.active span,
+.app-shell[data-theme='ai-kyushu-public'] .overview-day-number,
+.app-shell[data-theme='ai-kyushu-public'] .overview-day-number strong { color: #fff; }
+.app-shell[data-theme='ai-kyushu-public'] .day-tab.active { border-color: var(--kyushu-indigo); }
+.app-shell[data-theme='ai-kyushu-public'] .day-tab:not(.active):hover,
+.app-shell[data-theme='ai-kyushu-public'] .quick-mode .active-pill,
+.app-shell[data-theme='ai-kyushu-public'] .plan-tabs .active-pill {
+  border-color: #c7d2fe;
+  color: #3730a3;
+  background: var(--kyushu-indigo-soft);
+}
+.app-shell[data-theme='ai-kyushu-public'] .timeline-card,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-entry.reservation .timeline-card,
+.app-shell[data-theme='ai-kyushu-public'] .overview-day-card {
+  border-color: var(--kyushu-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgb(15 23 42 / 5%);
+}
+.app-shell[data-theme='ai-kyushu-public'] .timeline-entry.reservation .timeline-card { border-color: #fed7aa; }
+.app-shell[data-theme='ai-kyushu-public'] .timeline-time strong,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-card h3,
+.app-shell[data-theme='ai-kyushu-public'] .overview-day-card h3 { color: #0f172a; }
+.app-shell[data-theme='ai-kyushu-public'] .itinerary-search input:focus { border-color: var(--kyushu-indigo); box-shadow: 0 0 0 3px rgb(79 70 229 / 12%); }
+.app-shell[data-theme='ai-kyushu-public'] .timeline-title-link:hover,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-title-link:focus-visible,
+.app-shell[data-theme='ai-kyushu-public'] .official-title-link:hover,
+.app-shell[data-theme='ai-kyushu-public'] .official-title-link:focus-visible { color: #4338ca; }
+.app-shell[data-theme='ai-kyushu-public'] .timeline-risk,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-context.needs-recheck { border-color: #fed7aa; }
+.app-shell[data-theme='ai-kyushu-public'] .timeline-context.needs-recheck { border-left-color: var(--kyushu-orange); }
+
+.app-shell[data-theme='ai-kyushu-public'] .map-pin-link,
+.app-shell[data-theme='ai-kyushu-public'] .daily-route-links a,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-actions a,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-actions button,
+.app-shell[data-theme='ai-kyushu-public'] .reservation-map-link,
+.app-shell[data-theme='ai-kyushu-public'] .hub-map-link {
+  border-color: #c7d2fe;
+  color: #4338ca;
+  background: #eef2ff;
+}
+.app-shell[data-theme='ai-kyushu-public'] .map-pin-link:hover,
+.app-shell[data-theme='ai-kyushu-public'] .daily-route-links a:hover,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-actions a:hover,
+.app-shell[data-theme='ai-kyushu-public'] .timeline-actions button:hover {
+  border-color: #818cf8;
+  background: #e0e7ff;
+}
+.app-shell[data-theme='ai-kyushu-public'] .daily-route-map,
+.app-shell[data-theme='ai-kyushu-public'] .day-media figure,
+.app-shell[data-theme='ai-kyushu-public'] .food-photo { border-color: var(--kyushu-border); }
+.app-shell[data-theme='ai-kyushu-public'] .daily-route-body li span { background: var(--kyushu-indigo); }
+.app-shell[data-theme='ai-kyushu-public'] .food-card dt,
+.app-shell[data-theme='ai-kyushu-public'] .section-heading > span,
+.app-shell[data-theme='ai-kyushu-public'] .section-heading > a { color: #4338ca; }
+.app-shell[data-theme='ai-kyushu-public'] .menu-button { border-color: #475569; background: #1e293b; }
