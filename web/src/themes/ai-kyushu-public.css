@@ -54,7 +54,7 @@
   color: #f8fafc;
   border: 1px solid #1e293b;
   border-radius: 20px;
-  background: linear-gradient(125deg, #0f172a 0%, #172554 58%, #312e81 115%);
+  background: linear-gradient(125deg, #0f172a 0%, #172554 58%, #312e81 115%) !important;
   box-shadow: 0 14px 32px rgb(15 23 42 / 13%);
 }
 .app-shell[data-theme='ai-kyushu-public'] .trip-overview-hero h1,
