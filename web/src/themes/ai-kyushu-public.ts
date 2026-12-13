@@ -1,6 +1,6 @@
 import type { TripTheme } from '../design-system/theme'
 
-/** Shared public itinerary theme adapted from the owner's ai_kyushu app. */
+/** Shared public itinerary theme. */
 export const aiKyushuPublicTheme: TripTheme = {
   id: 'ai-kyushu-public',
   displayName: 'AI Kyushu 公版',
